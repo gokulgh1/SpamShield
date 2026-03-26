@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result - SpamShield</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <h2>🛡 SpamShield</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/history">History</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </div>
+
+    <div class="result-box">
+        <h1>Scan Result</h1>
+
+        <p><strong>Subject:</strong> {{ subject }}</p>
+        <p><strong>Message:</strong> {{ message }}</p>
+
+        <h2 class="{{ 'spam' if result == 'Spam' else 'ham' }}">
+            {{ result }}
+        </h2>
+
+        <p><strong>Confidence:</strong> {{ confidence }}%</p>
+
+        <div class="meter-container">
+            <div class="meter-fill" style="width: {{ confidence }}%;"></div>
+        </div>
+
+        <p><strong>Explanation:</strong> {{ explanation }}</p>
+        <p><strong>Scan Time:</strong> {{ scan_time }}</p>
+        <p><strong>Word Count:</strong> {{ word_count }}</p>
+        <p><strong>Character Count:</strong> {{ char_count }}</p>
+
+        <h3>Suspicious Keywords</h3>
+        {% if keywords %}
+            {% for word in keywords %}
+                <span class="keyword">{{ word }}</span>
+            {% endfor %}
+        {% else %}
+            <p>No suspicious keywords found.</p>
+        {% endif %}
+
+        <br><br>
+        <a href="/"><button>Scan Another Email</button></a>
+    </div>
+</body>
+</html>

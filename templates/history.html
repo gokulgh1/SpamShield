@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - SpamShield</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <h2>🛡 SpamShield</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/history">History</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Scan History</h1>
+
+        {% if history %}
+            {% for item in history %}
+                <div class="card" style="width: 80%; margin: 20px auto;">
+                    <h3>{{ item.subject }}</h3>
+                    <p>{{ item.message }}</p>
+                    <p><strong>Result:</strong> {{ item.result }}</p>
+                    <p><strong>Time:</strong> {{ item.time }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No scan history available yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

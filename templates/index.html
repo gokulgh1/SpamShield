@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpamShield</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <h2>🛡 SpamShield</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/history">History</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Intelligent Email Spam Detection</h1>
+        <p>Analyze email subject and content using AIML</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="text" name="subject" placeholder="Enter Email Subject" required><br><br>
+
+            <textarea name="message" id="messageBox" placeholder="Paste email content here..." required oninput="updateCounts()"></textarea><br><br>
+
+            <p id="charCount">Characters: 0</p>
+            <p id="wordCount">Words: 0</p>
+
+            <label class="upload-label">Upload .txt File:</label><br>
+            <input type="file" name="file" accept=".txt"><br><br>
+
+            <button type="submit">Check Spam</button>
+            <button type="button" onclick="clearForm()">Clear</button>
+        </form>
+
+        <div class="samples">
+            <h3>Try Sample Inputs</h3>
+            <button onclick="fillSpam()">Sample Spam</button>
+            <button onclick="fillHam()">Sample Safe Email</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
