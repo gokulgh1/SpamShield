@@ -138,3 +138,17 @@ button:hover {
     background: linear-gradient(90deg, #00ffc3, #ff4d4d);
     border-radius: 20px;
 }   
+
+.chart-box {
+    background: #111827;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 80%;
+    box-shadow: 0 0 15px rgba(0,255,195,0.1);
+}
+
+canvas {
+    max-width: 100%;
+    margin-top: 20px;
+} 

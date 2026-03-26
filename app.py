@@ -24,7 +24,6 @@ def home():
         subject = request.form.get('subject', '')
         message = request.form.get('message', '')
 
-        # Read uploaded txt file if provided
         uploaded_file = request.files.get('file')
         if uploaded_file and uploaded_file.filename.endswith('.txt'):
             file_text = uploaded_file.read().decode('utf-8', errors='ignore')
@@ -32,13 +31,9 @@ def home():
 
         full_text = subject + " " + message
 
-        # Transform text
         text_vector = vectorizer.transform([full_text])
-
-        # Predict
         prediction = model.predict(text_vector)[0]
 
-        # Confidence score
         try:
             confidence = abs(model.decision_function(text_vector)[0])
             confidence_percent = min(round(confidence * 20 + 50, 2), 99.9)
@@ -47,27 +42,25 @@ def home():
 
         result = "Spam" if prediction == 1 else "Not Spam"
 
-        # Find suspicious words
         found_keywords = [word for word in spam_keywords if word in full_text.lower()]
 
-        # Explanation
         if result == "Spam":
             explanation = "This message contains suspicious promotional or scam-like patterns."
         else:
             explanation = "This message appears to be safe and does not strongly match spam patterns."
 
         scan_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        scan_date = datetime.now().strftime("%Y-%m-%d")
 
-        # Word and character count
         word_count = len(full_text.split())
         char_count = len(full_text)
 
-        # Save to temporary history
         scan_history.append({
             "subject": subject,
             "message": message[:100] + "..." if len(message) > 100 else message,
             "result": result,
-            "time": scan_time
+            "time": scan_time,
+            "date": scan_date
         })
 
         return render_template(
@@ -95,11 +88,22 @@ def dashboard():
     spam_count = sum(1 for item in scan_history if item["result"] == "Spam")
     ham_count = total_scans - spam_count
 
+    # Scan activity by date
+    activity = {}
+    for item in scan_history:
+        date = item["date"]
+        activity[date] = activity.get(date, 0) + 1
+
+    chart_labels = list(activity.keys())
+    chart_values = list(activity.values())
+
     return render_template(
         'dashboard.html',
         total_scans=total_scans,
         spam_count=spam_count,
-        ham_count=ham_count
+        ham_count=ham_count,
+        chart_labels=chart_labels,
+        chart_values=chart_values
     )
 
 if __name__ == '__main__':
